@@ -9,6 +9,7 @@ import {
 export const registerUser = async (name: string, email: string, password: string) => {
   const existing = await prisma.user.findUnique({ where: { email } });
 
+
   if (existing) {
     throw new Error("User already exists");
   }
@@ -17,6 +18,7 @@ export const registerUser = async (name: string, email: string, password: string
 
   const user = await prisma.user.create({
     data: { name, email, password: hashed },
+ 
   });
 
   return user;
